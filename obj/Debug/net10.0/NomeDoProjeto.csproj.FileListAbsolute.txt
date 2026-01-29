@@ -24,3 +24,4 @@ C:\Users\ncruz\Desktop\C#-aulas-rascunho\NomeDoProjeto\obj\Debug\net10.0\staticw
 C:\Users\ncruz\Desktop\C#-aulas-rascunho\NomeDoProjeto\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\ncruz\Desktop\C#-aulas-rascunho\NomeDoProjeto\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\ncruz\Desktop\C#-aulas-rascunho\NomeDoProjeto\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\ncruz\Desktop\C#-aulas-rascunho\NomeDoProjeto\obj\Debug\net10.0\NomeDoProjeto.sourcelink.json
