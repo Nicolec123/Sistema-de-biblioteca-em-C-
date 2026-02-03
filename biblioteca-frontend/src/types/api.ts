@@ -54,6 +54,8 @@ export interface Emprestimo {
   id: number
   livroId: number
   usuarioId: number
+  tituloLivro?: string | null
+  nomeUsuario?: string | null
   dataEmprestimo: string
   dataPrevistaDevolucao: string
   dataDevolucao: string | null
@@ -63,4 +65,36 @@ export interface Emprestimo {
 export interface RegistrarEmprestimoRequest {
   livroId: number
   usuarioId: number
+}
+
+// Auth
+export interface Conta {
+  id: number
+  login: string
+  nomeExibicao: string
+  papel: 'Admin' | 'User'
+  ativo: boolean
+}
+
+export interface LoginRequest {
+  login: string
+  senha: string
+}
+
+export interface LoginResponse {
+  token: string
+  conta: Conta
+}
+
+// Multas
+export interface Multa {
+  id: number
+  emprestimoId: number
+  usuarioId: number
+  nomeUsuario: string | null
+  diasAtraso: number
+  valor: number
+  dataGeracao: string
+  pago: boolean
+  dataPagamento: string | null
 }

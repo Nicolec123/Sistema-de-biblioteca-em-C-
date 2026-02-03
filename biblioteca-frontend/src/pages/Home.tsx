@@ -3,14 +3,15 @@ export function Home() {
     <>
       <h1 className="page-title">Sistema de Biblioteca</h1>
       <div className="card">
-        <p>Use o menu acima para gerenciar:</p>
+        <p>Sistema nível empresa com autenticação, permissões e multas por atraso.</p>
         <ul>
-          <li><strong>Livros</strong> — cadastrar, editar, listar e remover livros</li>
-          <li><strong>Usuários</strong> — cadastrar, editar e listar usuários</li>
           <li><strong>Empréstimos</strong> — registrar empréstimos e devoluções</li>
+          <li><strong>Histórico</strong> — consultar empréstimos já devolvidos</li>
+          <li><strong>Multas</strong> — multas geradas automaticamente por atraso na devolução</li>
+          <li><strong>Livros</strong> e <strong>Usuários</strong> — cadastro (visível apenas para Admin)</li>
         </ul>
         <p style={{ color: 'var(--text-muted)', marginTop: '1rem' }}>
-          Certifique-se de que a API está rodando em <code>http://localhost:5000</code> (dotnet run no NomeDoProjeto).
+          API em <code>http://localhost:5000</code> (dotnet run no NomeDoProjeto). Contas: <strong>admin</strong>/admin123, <strong>user</strong>/user123.
         </p>
       </div>
     </>

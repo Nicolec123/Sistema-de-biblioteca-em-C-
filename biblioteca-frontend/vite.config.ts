@@ -1,18 +1,38 @@
+import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
+import { fileURLToPath, pathToFileURL } from 'url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Usar caminho absoluto da pasta do projeto (evita problemas com # no caminho)
-const dirname = path.dirname(fileURLToPath(import.meta.url))
-const projectRoot = path.resolve(dirname)
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const projectRoot = path.resolve(__dirname)
+const mainEntry = path.join(projectRoot, 'src', 'main.tsx')
+const mainEntryFileUrl = pathToFileURL(mainEntry).href
+
+// Plugin: path com # no Windows quebra Vite — resolvemos pelo file URL e lemos o arquivo nós mesmos
+function fixEntryPath() {
+  return {
+    name: 'fix-entry-path',
+    resolveId(id: string) {
+      if (id === '/src/main.tsx' || id === 'src/main.tsx' || id === './src/main.tsx') {
+        return mainEntryFileUrl
+      }
+    },
+    load(id: string) {
+      if (id === mainEntryFileUrl && fs.existsSync(mainEntry)) {
+        return fs.readFileSync(mainEntry, 'utf-8')
+      }
+    },
+  }
+}
 
 export default defineConfig({
   root: projectRoot,
-  plugins: [react()],
+  base: './',
+  plugins: [fixEntryPath(), react()],
   resolve: {
     alias: {
-      '@': path.resolve(projectRoot, 'src'),
+      '@': path.join(projectRoot, 'src'),
     },
   },
   server: {

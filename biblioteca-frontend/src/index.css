@@ -342,3 +342,40 @@ tr:hover td {
 .tabs button:hover:not(.active) {
   color: var(--text);
 }
+
+/* Login */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.login-card {
+  max-width: 400px;
+  width: 100%;
+}
+.login-card .page-title {
+  margin-top: 0;
+}
+
+/* Nav user */
+.nav-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.nav-user-name {
+  font-weight: 500;
+  color: var(--text);
+}
+.nav-user-role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.btn-logout {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}

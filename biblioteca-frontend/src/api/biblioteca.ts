@@ -7,6 +7,9 @@ import type {
   AtualizarUsuarioRequest,
   Emprestimo,
   RegistrarEmprestimoRequest,
+  LoginRequest,
+  LoginResponse,
+  Multa,
 } from '../types/api'
 import { api } from './client'
 
@@ -33,6 +36,10 @@ export const usuariosApi = {
 export const emprestimosApi = {
   listar: () => api.get<Emprestimo[]>('/api/emprestimos'),
   listarEmAberto: () => api.get<Emprestimo[]>('/api/emprestimos/em-aberto'),
+  listarHistorico: (usuarioId?: number) =>
+    api.get<Emprestimo[]>(
+      usuarioId ? `/api/emprestimos/historico?usuarioId=${usuarioId}` : '/api/emprestimos/historico'
+    ),
   obter: (id: number) => api.get<Emprestimo>(`/api/emprestimos/${id}`),
   registrar: (body: RegistrarEmprestimoRequest) =>
     api.post<Emprestimo>('/api/emprestimos', body),
@@ -40,4 +47,15 @@ export const emprestimosApi = {
     api.put<Emprestimo>(`/api/emprestimos/devolver/${id}`),
   devolverPorLivro: (livroId: number) =>
     api.put<Emprestimo>(`/api/emprestimos/devolver/livro/${livroId}`),
+}
+
+export const authApi = {
+  login: (body: LoginRequest) =>
+    api.post<LoginResponse>('/api/auth/login', body, false),
+}
+
+export const multasApi = {
+  listar: (pendentes = false) =>
+    api.get<Multa[]>(pendentes ? '/api/multas?pendentes=true' : '/api/multas'),
+  marcarComoPago: (id: number) => api.put<Multa>(`/api/multas/${id}/pagar`),
 }
